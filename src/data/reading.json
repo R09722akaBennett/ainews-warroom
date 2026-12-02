@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T10:05:56Z",
+  "updatedAt": "2026-12-02T13:30:26Z",
   "sources": [
     {
       "key": "gmail:bytebytego",
@@ -61,30 +61,50 @@
         {
           "title": "Devs are going crazy over this open-source project!",
           "category": "AGENTS",
-          "summary": "",
-          "takeaways": []
+          "summary": "Switch AI is an open-source, self-hosted project designed to bridge coding agents like Claude Code and Codex into team chat tools such as Slack, Teams, and Discord. It resolves the problem of isolated terminal sessions by letting different agents collaborate within the same discussion thread without requiring developers to manually copy context between them. The agents execute on the user's local machine using existing credentials, facilitating collaborative workflows such as automated bug fixing and code review.",
+          "takeaways": [
+            "Switch AI enables developers to run coding agents directly inside team chat platforms like Slack, Microsoft Teams, and Discord.",
+            "It eliminates the need to manually copy code diffs, bug reports, and reviews between separate agent terminal sessions.",
+            "The tool runs agents locally on the developer's machine using their existing logins.",
+            "In an end-to-end demo, Claude reproduced and fixed an off-by-one error with regression tests, after which Codex reviewed the branch in the same thread.",
+            "Switch AI is open-source and hosted on GitHub by sandbox-quantum."
+          ]
         },
         {
           "title": "How to actually read an LLM's name",
           "category": "LLMs",
-          "summary": "",
-          "takeaways": []
+          "summary": "Large language model filenames contain specific nomenclature that details model architecture, parameter scale, quantization, and packaging. Elements like total versus active parameters distinguish dense networks from Mixture of Experts (MoE) architectures, while tags such as 'Instruct' indicate fine-tuning. Post-training quantization formats, such as Unsloth Dynamic (UD) and llama.cpp's GGUF k-quants, determine actual memory footprint and precision trade-offs beyond raw parameter counts. Choosing an appropriate model file also requires accounting for runtime memory needs, such as the KV cache, which can be evaluated locally using profiling engines like Magnitude.",
+          "takeaways": [
+            "Model filenames disclose key architectural and release metadata, including family, version, parameter counts, release date, and whether the model is instruction-tuned.",
+            "In MoE models like Qwen3.8-2.4T-A95B, the filename distinguishes between the total parameter size (2.4T) and active parameters per token (A95B).",
+            "Quantization nomenclature (e.g., Q4_K_M) identifies bit precision, block-scaling parameters, and precision tiers (such as Small vs. Medium).",
+            "Unsloth Dynamic (UD) applies selective quantization precision to protect rounding-sensitive weights while compressing more resilient ones.",
+            "The GGUF container packages model weights alongside tokenizer data and runtime metadata for engines like llama.cpp.",
+            "Total runtime memory requirements depend on both static model weights and dynamic allocations like the KV cache for longer context windows.",
+            "Magnitude is an open-source inference engine that profiles hardware to evaluate and recommend viable local models across speed, memory, and accuracy."
+          ]
         },
         {
           "title": "RLHF vs. DPO vs. GRPO in RL",
           "category": "RL",
-          "summary": "",
-          "takeaways": []
+          "summary": "RLHF, DPO, and GRPO are three distinct methods used for aligning large language models with desired behaviors. RLHF relies on four simultaneous models (policy, reference, reward model, critic) updated via PPO, which makes it computationally expensive and unstable to train. DPO simplifies the process by directly extracting implicit rewards from preference pairs, eliminating the reward model and critic, though it requires pre-labeled data and lacks online exploration. GRPO, introduced by DeepSeek, maintains the reinforcement learning framework while eliminating the critic bottleneck by calculating baselines and advantages from group statistics across multiple outputs.",
+          "takeaways": [
+            "RLHF requires four models to be active simultaneously: the policy, a frozen reference model, an explicit reward model, and a critic.",
+            "DPO eliminates the explicit reward model and critic by deriving an implicit reward signal directly from the policy and reference model log-probability ratios on preference pairs.",
+            "DPO depends on upfront labeled preference pairs and can be brittle if the data lacks sufficient coverage because it lacks online exploration.",
+            "GRPO eliminates the critic model by calculating the baseline and advantages directly from the group statistics (mean and standard deviation) of multiple outputs scored by a verifier.",
+            "DeepSeek introduced GRPO in 2024 to lower the overhead of reinforcement learning compared to traditional PPO-based RLHF."
+          ]
         }
       ],
-      "summary": "Claude Code and Codex each run in a separate terminal session with no shared context, so a developer has to copy the bug report, the diff and the review comments between them by hand. Devs just open-sourced Switch AI , a self-hosted way to bring both agents into the chat tools your team already uses, like Slack, Teams or Discord, so no one has to carry context between them. GitHub repo: github.com",
-      "summarised": false,
+      "summary": "Switch AI is an open-source, self-hosted project designed to bridge coding agents like Claude Code and Codex into team chat tools such as Slack, Teams, and Discord. It resolves the problem of isolated terminal sessions by letting different agents collaborate within the same discussion thread without requiring developers to manually copy context between them. The agents execute on the user's local machine using existing credentials, facilitating collaborative workflows such as automated bug fixing and code review. Large language model filenames contain specific nomenclature that details model architecture, parameter scale, quantization, and packaging. Elements like total versus active parameters distinguish dense networks from Mixture of Experts (MoE) architectures, while tags such as 'Instruct' indicate fine-tuning. Post-training quantization formats, such as Unsloth Dynamic (UD) and llama.cpp's GGUF k-quants, determine actual memory footprint and precision trade-offs beyond raw parameter counts. Choosing an appropriate model file also requires accounting for runtime memory needs, such as the KV cache, which can be evaluated locally using profiling engines like Magnitude. RLHF, DPO, and GRPO are three distinct methods used for aligning large language models with desired behaviors. RLHF relies on four simultaneous models (policy, reference, reward model, critic) updated via PPO, which makes it computationally expensive and unstable to train. DPO simplifies the process by directly extracting implicit rewards from preference pairs, eliminating the reward model and critic, though it requires pre-labeled data and lacks online exploration. GRPO, introduced by DeepSeek, maintains the reinforcement learning framework while eliminating the critic bottleneck by calculating baselines and advantages from group statistics across multiple outputs.",
+      "summarised": true,
       "headings": [
         "Devs are going crazy over this open-source project!",
         "RLHF vs. DPO vs. GRPO in RL"
       ],
       "zh": {
-        "summary": "Claude Code 與 Codex 各自在獨立的 terminal session 中運作且沒有共享 context，因此開發者必須手動在兩者之間複製 bug report、diff 和 review comments。開發者們剛開源了 Switch AI，這是一種 self-hosted 方案，能將這兩個 agent 整合進你團隊現有的聊天工具中（如 Slack、Teams 或 Discord），讓大家不再需要手動傳遞 context。GitHub repo：github.com",
+        "summary": "Switch AI 是一個開源、self-hosted 的專案，旨在將 Claude Code 和 Codex 等 coding agents 橋接到 Slack、Teams 和 Discord 等團隊通訊工具中。它解決了獨立 terminal sessions 的問題，讓不同的 agents 可以在同一個討論 thread 內協作，開發者無需在它們之間手動複製 context。這些 agents 會在使用者本機端使用現有的 credentials 執行，有助於實現自動化 bug 修復和 code review 等協作工作流程。大型語言模型的檔名包含特定的命名慣例（nomenclature），詳細說明了模型架構、參數規模、quantization 和 packaging。像是 total 與 active parameters 等元素區分了 dense networks 與 Mixture of Experts (MoE) 架構，而 'Instruct' 等標記則代表 fine-tuning。Unsloth Dynamic (UD) 和 llama.cpp 的 GGUF k-quants 等 post-training quantization 格式，決定了超越原始參數數量之外的實際 memory footprint 與精度權衡（precision trade-offs）。選擇合適的模型檔案還需要考慮 runtime 記憶體需求（例如 KV cache），這些需求可以使用 Magnitude 等 profiling engines 在本機進行評估。RLHF、DPO 和 GRPO 是用於將大型語言模型與預期行為進行 alignment 的三種不同方法。RLHF 依賴透過 PPO 更新的四個同時運行的模型（policy、reference、reward model、critic），這使得其計算成本高昂且訓練不穩定。DPO 透過直接從 preference pairs 中提取隱式 reward 來簡化流程，省去了 reward model 和 critic，但它需要預先標註的資料且缺乏 online exploration。由 DeepSeek 提出的 GRPO 則保留了強化學習架構，同時透過多個輸出的 group statistics 計算 baseline 和 advantage，從而消除了 critic 的瓶頸。",
         "headings": [
           "開發者們對這個 open-source 專案為之瘋狂！",
           "RL 中的 RLHF vs. DPO vs. GRPO"
@@ -92,18 +112,38 @@
         "sections": [
           {
             "title": "開發者們對這個 open-source 專案為之瘋狂！",
-            "summary": "",
-            "takeaways": []
+            "summary": "Switch AI 是一個開源、self-hosted 的專案，旨在將 Claude Code 和 Codex 等 coding agents 橋接到 Slack、Teams 和 Discord 等團隊通訊工具中。它解決了獨立 terminal sessions 的問題，讓不同的 agents 可以在同一個討論 thread 內協作，開發者無需在它們之間手動複製 context。這些 agents 會在使用者本機端使用現有的 credentials 執行，有助於實現自動化 bug 修復和 code review 等協作工作流程。",
+            "takeaways": [
+              "Switch AI 讓開發者可以直接在 Slack、Microsoft Teams 和 Discord 等團隊通訊平台中執行 coding agents。",
+              "它消除了在個別 agent terminal sessions 之間手動複製 code diffs、bug reports 和 reviews 的需求。",
+              "該工具使用開發者現有的 logins 在其本機端執行 agents。",
+              "在一個端到端（end-to-end）展示中，Claude 透過 regression tests 重現並修復了一個 off-by-one error，隨後 Codex 在同一個 thread 中 review 了該 branch。",
+              "Switch AI 是開源的，由 sandbox-quantum 託管於 GitHub 上。"
+            ]
           },
           {
             "title": "究竟該如何解讀 LLM 的命名",
-            "summary": "",
-            "takeaways": []
+            "summary": "大型語言模型的檔名包含特定的命名慣例（nomenclature），詳細說明了模型架構、參數規模、quantization 和 packaging。像是 total 與 active parameters 等元素區分了 dense networks 與 Mixture of Experts (MoE) 架構，而 'Instruct' 等標記則代表 fine-tuning。Unsloth Dynamic (UD) 和 llama.cpp 的 GGUF k-quants 等 post-training quantization 格式，決定了超越原始參數數量之外的實際 memory footprint 與精度權衡（precision trade-offs）。選擇合適的模型檔案還需要考慮 runtime 記憶體需求（例如 KV cache），這些需求可以使用 Magnitude 等 profiling engines 在本機進行評估。",
+            "takeaways": [
+              "模型檔名揭示了關鍵的架構與發布 metadata，包括 family、version、參數數量、發布日期，以及該模型是否經過 instruction-tuned。",
+              "在像 Qwen3.8-2.4T-A95B 這樣的 MoE 模型中，檔名區分了總參數大小（2.4T）與每個 token 的 active parameters（A95B）。",
+              "Quantization 命名規範（例如 Q4_K_M）識別了 bit precision、block-scaling 參數和精度等級（如 Small 與 Medium）。",
+              "Unsloth Dynamic (UD) 採用選擇性 quantization 精度，在壓縮較具韌性權重的同時，保護對 rounding 敏感的權重。",
+              "GGUF container 將模型權重與 tokenizer 資料以及 runtime metadata 打包在一起，供 llama.cpp 等引擎使用。",
+              "總 runtime 記憶體需求取決於靜態模型權重，以及因應更長 context windows 所產生的動態配置（如 KV cache）。",
+              "Magnitude 是一個開源的 inference engine，可對硬體進行 profile，從速度、記憶體和準確度等維度評估並推薦可行的本機模型。"
+            ]
           },
           {
             "title": "RL 中的 RLHF vs. DPO vs. GRPO",
-            "summary": "",
-            "takeaways": []
+            "summary": "RLHF、DPO 和 GRPO 是用於將大型語言模型與預期行為進行 alignment 的三種不同方法。RLHF 依賴透過 PPO 更新的四個同時運行的模型（policy、reference、reward model、critic），這使得其計算成本高昂且訓練不穩定。DPO 透過直接從 preference pairs 中提取隱式 reward 來簡化流程，省去了 reward model 和 critic，但它需要預先標註的資料且缺乏 online exploration。由 DeepSeek 提出的 GRPO 則保留了強化學習架構，同時透過多個輸出的 group statistics 計算 baseline 和 advantage，從而消除了 critic 的瓶頸。",
+            "takeaways": [
+              "RLHF 需要四個模型同時處於 active 狀態：policy、frozen reference model、explicit reward model 和 critic。",
+              "DPO 透過直接從 preference pairs 上 policy 與 reference model 的 log-probability 比率導出隱式 reward 訊號，從而省去了 explicit reward model 和 critic。",
+              "DPO 依賴預先標註的 preference pairs，而且由於缺乏 online exploration，如果資料缺乏足夠的覆蓋度（coverage），可能會變得脆弱脆弱（brittle）。",
+              "GRPO 透過直接從 verifier 計分的多次輸出之 group statistics（平均值和標準差）計算 baseline 和 advantages，從而消除了 critic model。",
+              "DeepSeek 於 2024 年提出 GRPO，相較於傳統基於 PPO 的 RLHF，降低了強化學習的 overhead。"
+            ]
           }
         ]
       }
@@ -222,11 +262,11 @@
         "headings": [
           "Product Shipping with AI: From Idea to Real Users",
           "Production AI Agents for Generative Media: Module 1",
-          "Module 9：Serverless Deep Learning",
-          "Hireable With AI #3：為德國開發者打造基於 LLM 的應用程式",
+          "Module 9: Serverless Deep Learning",
+          "Hireable With AI #3: 為德國開發者打造基於 LLMs 的應用程式",
           "近期活動",
-          "錄影檔：Production AI Agents for Generative Media Office Hours，Week 2",
-          "我用 Vibe-Coded 工具取代了 6 款 SaaS 訂閱，每年省下 €8k"
+          "錄影紀錄：Production AI Agents for Generative Media Office Hours，第 2 週",
+          "我用 Vibe-Coded 工具取代了 6 個 SaaS 訂閱，每年省下 €8k"
         ],
         "sections": [
           {
@@ -434,10 +474,10 @@
           "Pinterest 如何定義 Relevance",
           "如何向 Language Model 提供關於 Pin 的資訊",
           "Pinterest 如何訓練 Teacher Model",
-          "為什麼 Teacher 需要一個較小的 Student",
-          "將搜尋 Log 轉換為訓練集",
-          "Student Model 如何為即時搜尋結果評分",
-          "此方法的 Evaluation",
+          "為什麼 Teacher 需要較小的 Student",
+          "將 Search Logs 轉化為 Training Set",
+          "Student Model 如何為 Live 搜尋結果評分",
+          "該方法的成效評估",
           "結論"
         ],
         "sections": [
