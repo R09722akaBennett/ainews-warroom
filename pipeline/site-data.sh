@@ -52,6 +52,15 @@ else
   echo "site-data: pushed $(git rev-parse --short HEAD)"
 fi
 
+# The read API promises to serve only what the site has published, so it is rebuilt once the push has gone out,
+# never on a dry run. It is deployed to ~/warroom-api on bennett-hub only, so a dev machine skips this; a failed
+# rebuild keeps serving the previous index and trips the alert below.
+INDEX_RC=0
+if [ "$PUSH" = 1 ] && [ -x "$HOME/warroom-api/deploy/reindex.sh" ]; then
+  "$HOME/warroom-api/deploy/reindex.sh" "$REPO/src/data" || INDEX_RC=$?
+fi
+
 # 任一步失敗時沿用舊資料、其餘照樣 push，但這裡回非 0 讓 alert-wrap 告警。
 [ "$EXPORT_RC" -ne 0 ] && exit "$EXPORT_RC"
-exit "$SCRAPE_RC"
+[ "$SCRAPE_RC" -ne 0 ] && exit "$SCRAPE_RC"
+exit "$INDEX_RC"
