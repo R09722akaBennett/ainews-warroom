@@ -1,0 +1,13 @@
+[Unit]
+Description=AI War Room read API (read-only, bound to localhost behind the Cloudflare Tunnel)
+After=network.target
+
+[Service]
+WorkingDirectory=%h/warroom-api
+ExecStart=%h/warroom-api/.venv/bin/python -m warroom_api serve --port 8016
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

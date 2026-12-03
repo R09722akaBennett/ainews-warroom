@@ -1,0 +1,13 @@
+[Unit]
+Description=Cloudflare Tunnel for the AI War Room read API (warroom-origin.bennettlabs.dev -> 127.0.0.1:8016)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# The token lives in a root-only file so it never shows up in the unit, `ps` or shell history.
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate run --token-file /etc/cloudflared/warroom-tunnel.token
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
