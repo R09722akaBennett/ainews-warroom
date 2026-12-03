@@ -48,7 +48,10 @@ def _bearer(request: Request) -> tuple[str | None, str | None]:
     """Return (token, failure); failure is "missing" or "malformed" when there is no usable token."""
     header = request.headers.get("authorization", "")
     if not header.strip():
-        return None, "missing"
+        # Some connector platforms swap a placeholder into the Authorization header and never replace it, so
+        # a client can send the same token in X-API-Key instead. Authorization wins when both are present.
+        key = request.headers.get("x-api-key", "").strip()
+        return (key, None) if key else (None, "missing")
     scheme, _, token = header.partition(" ")
     if scheme.lower() != "bearer" or not token.strip():
         return None, "malformed"

@@ -314,6 +314,17 @@ def test_audit_log_says_why_auth_failed_without_leaking_the_token(env, caplog):
     assert good not in json.dumps(lines) and wrong not in json.dumps(lines)
 
 
+def test_x_api_key_is_accepted_when_authorization_is_absent(env):
+    c = TestClient(create_app(env["settings"]))
+    assert c.get("/api/v1/health", headers={"X-API-Key": env["token"]}).status_code == 200
+    assert c.get("/api/v1/health", headers={"X-API-Key": "wr_" + "x" * 43}).status_code == 401
+    # Authorization wins, so a bad placeholder there is not rescued by a good key.
+    both = {"Authorization": "Bearer placeholder", "X-API-Key": env["token"]}
+    assert c.get("/api/v1/health", headers=both).status_code == 401
+    # A token in the query string is not accepted: URLs end up in proxy logs and caches.
+    assert c.get(f"/api/v1/health?token={env['token']}").status_code == 401
+
+
 def test_index_never_contains_unpublished_files(env):
     (env["data"] / "costs.json").write_text(json.dumps({"secret": "x"}))
     (env["data"] / "legacy-content.json").write_text(json.dumps({"2026-01-01": "old body"}))
