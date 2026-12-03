@@ -5,7 +5,7 @@
 
 - Base URL：`https://aiwarroom.bennettlabs.dev/api/v1`
 - 認證：每個請求都帶 `Authorization: Bearer <token>`。沒帶或錯誤回 `401`。
-  平台不能正確送出 Bearer 標頭時（例如連接器的代用字串沒被換成真 token），改用 `X-API-Key: <token>`，兩者擇一；同時帶時以 `Authorization` 為準。token 不能放在網址裡。
+  平台不能正確送出 Bearer 標頭時（例如連接器的代用字串沒被換成真 token），改用 `X-API-Key: <token>`，兩者擇一；同時帶時以 `Authorization` 為準。仍然不行時最後一招是網址參數 `?api_key=<token>`（所有端點都收）；網址會留在 Cloudflare 的存取紀錄裡，所以請另外向 Bennett 要一支專用於網址的 token，不要和標頭用的共用。
 - token 由 Bennett 透過安全的輸入流程交給你。**不要把 token 貼進對話、URL、log 或公開頁面。**
 - 所有時間都是 ISO 8601。日期（`from`、`to`、`/daily/{date}`）以 `Asia/Taipei` 為準。
 

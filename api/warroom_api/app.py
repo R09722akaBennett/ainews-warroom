@@ -51,6 +51,10 @@ def _bearer(request: Request) -> tuple[str | None, str | None]:
         # Some connector platforms swap a placeholder into the Authorization header and never replace it, so
         # a client can send the same token in X-API-Key instead. Authorization wins when both are present.
         key = request.headers.get("x-api-key", "").strip()
+        if not key:
+            # Last resort for connectors that can only place a credential in the query string. The URL then
+            # shows up in Cloudflare's request logs, so a client should use a token of its own for this.
+            key = request.query_params.get("api_key", "").strip()
         return (key, None) if key else (None, "missing")
     scheme, _, token = header.partition(" ")
     if scheme.lower() != "bearer" or not token.strip():
@@ -59,7 +63,7 @@ def _bearer(request: Request) -> tuple[str | None, str | None]:
 
 
 def _only_params(request: Request, allowed: set) -> None:
-    unknown = sorted(set(request.query_params) - allowed)
+    unknown = sorted(set(request.query_params) - allowed - {"api_key"})
     if unknown:
         raise QueryError(
             f"unknown parameter: {', '.join(unknown)} (allowed: {', '.join(sorted(allowed))})"

@@ -321,8 +321,26 @@ def test_x_api_key_is_accepted_when_authorization_is_absent(env):
     # Authorization wins, so a bad placeholder there is not rescued by a good key.
     both = {"Authorization": "Bearer placeholder", "X-API-Key": env["token"]}
     assert c.get("/api/v1/health", headers=both).status_code == 401
-    # A token in the query string is not accepted: URLs end up in proxy logs and caches.
+    # Query placement is the last resort: header credentials win, and only ?api_key= counts.
     assert c.get(f"/api/v1/health?token={env['token']}").status_code == 401
+    assert c.get(f"/api/v1/health?api_key={env['token']}").status_code == 200
+    assert c.get(f"/api/v1/search?q=OpenAI&api_key={env['token']}").status_code == 200
+    assert c.get("/api/v1/health?api_key=wr_" + "x" * 43).status_code == 401
+    both = {"X-API-Key": "wr_" + "x" * 43}
+    assert c.get(f"/api/v1/health?api_key={env['token']}", headers=both).status_code == 401
+
+
+def test_query_token_is_never_written_to_the_audit_log(env, caplog):
+    c = TestClient(create_app(env["settings"]))
+    audit = logging.getLogger("warroom_api.audit")
+    audit.propagate = True
+    try:
+        with caplog.at_level(logging.INFO, logger="warroom_api.audit"):
+            c.get(f"/api/v1/health?api_key={env['token']}")
+    finally:
+        audit.propagate = False
+    text = " ".join(r.message for r in caplog.records if r.name == "warroom_api.audit")
+    assert "muse" in text and env["token"] not in text and "api_key" not in text
 
 
 def test_index_never_contains_unpublished_files(env):
