@@ -283,6 +283,37 @@ def test_audit_log_has_token_id_but_never_the_token_or_query(client, env, caplog
     assert "secret-topic" not in json.dumps(lines)
 
 
+def test_audit_log_says_why_auth_failed_without_leaking_the_token(env, caplog):
+    c = TestClient(create_app(env["settings"]))
+    good, wrong = env["token"], "wr_" + "x" * 43
+    cases = [
+        ({}, "missing", None),
+        ({"Authorization": f"Basic {good}"}, "malformed", None),
+        ({"Authorization": "Bearer"}, "malformed", None),
+        ({"Authorization": f"Bearer {wrong}"}, "unknown", len(wrong)),
+        ({"Authorization": f"Bearer Bearer {good}"}, "unknown", len(f"Bearer {good}")),
+        ({"Authorization": f"Bearer {good[:-1]}"}, "unknown", len(good) - 1),
+    ]
+    audit = logging.getLogger("warroom_api.audit")
+    audit.propagate = True
+    try:
+        with caplog.at_level(logging.INFO, logger="warroom_api.audit"):
+            for headers, _, _ in cases:
+                assert c.get("/api/v1/health", headers=headers).status_code == 401
+            assert c.get("/api/v1/health", headers={"Authorization": f"Bearer {good}"}).status_code == 200
+    finally:
+        audit.propagate = False
+    # Other tests can leave a second capture handler behind, which repeats each record.
+    unique = {id(r): r for r in caplog.records if r.name == "warroom_api.audit"}.values()
+    lines = [json.loads(r.message) for r in unique]
+    assert len(lines) == len(cases) + 1
+    for line, (_, reason, length) in zip(lines, cases):
+        assert line["auth_failure"] == reason and line.get("token_len") == length
+        assert line["token_id"] is None
+    assert "auth_failure" not in lines[-1] and lines[-1]["token_id"] == "muse"
+    assert good not in json.dumps(lines) and wrong not in json.dumps(lines)
+
+
 def test_index_never_contains_unpublished_files(env):
     (env["data"] / "costs.json").write_text(json.dumps({"secret": "x"}))
     (env["data"] / "legacy-content.json").write_text(json.dumps({"2026-01-01": "old body"}))

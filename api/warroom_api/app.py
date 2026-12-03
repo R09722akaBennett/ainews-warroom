@@ -44,12 +44,15 @@ def error(status: int, code: str, message: str, headers: dict | None = None) -> 
     )
 
 
-def _bearer(request: Request) -> str | None:
+def _bearer(request: Request) -> tuple[str | None, str | None]:
+    """Return (token, failure); failure is "missing" or "malformed" when there is no usable token."""
     header = request.headers.get("authorization", "")
+    if not header.strip():
+        return None, "missing"
     scheme, _, token = header.partition(" ")
     if scheme.lower() != "bearer" or not token.strip():
-        return None
-    return token.strip()
+        return None, "malformed"
+    return token.strip(), None
 
 
 def _only_params(request: Request, allowed: set) -> None:
@@ -121,8 +124,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def guard(request: Request, call_next):
         request.state.result_count = None
         token_id = None
-        token = _bearer(request)
-        if token is None or (token_id := store.authenticate(token)) is None:
+        failure = token_len = None
+        token, failure = _bearer(request)
+        if token is not None:
+            token_id = store.authenticate(token)
+            if token_id is None:
+                # The length alone tells a truncated paste or a doubled "Bearer " prefix from a wrong value.
+                failure, token_len = "unknown", len(token)
+        if token_id is None:
             response = error(
                 401, "unauthorized", "missing or invalid bearer token",
                 {"WWW-Authenticate": "Bearer"},
@@ -141,18 +150,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     print(f"unhandled {type(exc).__name__}: {exc}", file=sys.stderr)
                     response = error(500, "internal_error", "unexpected server error")
         # Never log the Authorization header or the query string.
-        audit_log.info(
-            json.dumps(
-                {
-                    "ts": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "token_id": token_id,
-                    "method": request.method,
-                    "path": request.url.path,
-                    "status": response.status_code,
-                    "result_count": getattr(request.state, "result_count", None),
-                }
-            )
-        )
+        entry = {
+            "ts": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "token_id": token_id,
+            "method": request.method,
+            "path": request.url.path,
+            "status": response.status_code,
+            "result_count": getattr(request.state, "result_count", None),
+        }
+        if failure:
+            entry["auth_failure"] = failure
+            if token_len is not None:
+                entry["token_len"] = token_len
+        audit_log.info(json.dumps(entry))
         return response
 
     @app.exception_handler(QueryError)
