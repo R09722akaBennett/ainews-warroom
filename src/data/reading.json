@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T10:06:16Z",
+  "updatedAt": "2026-12-08T13:30:33Z",
   "sources": [
     {
       "key": "gmail:bytebytego",
@@ -177,11 +177,11 @@
           "為什麼刪除資料無法讓 Model 忘記",
           "為什麼要讓 Model 遺忘資料",
           "Unlearning 的運作樣貌",
-          "Machine Unlearning 的簡易方法",
+          "Machine Unlearning 的直觀方法",
           "如何修改現有的 Model",
-          "為什麼 LLMs 讓遺忘變得困難",
-          "確保 Model 已經遺忘細節",
-          "構建實用的 Unlearning 系統"
+          "為何 LLMs 讓 Forgetting 變得困難",
+          "確保模型已遺忘細節",
+          "打造實用的 Unlearning 系統"
         ],
         "sections": [
           {
@@ -289,24 +289,38 @@
         {
           "title": "A tricky AI engineering interview question:",
           "category": "RETRIEVAL",
-          "summary": "",
-          "takeaways": []
+          "summary": "Multi-service retrieval architectures combining vector search, keyword search, and reranking often suffer from silent quality degradation over time due to drift across service boundaries. Common failure modes include index desynchronization, mismatch between query and document embedding models, and fragile custom fusion logic. Consolidating the pipeline into single-query retrieval within a single database resolves these consistency issues by automating synchronization, embedding, search, fusion, and reranking. MongoDB implements this pattern natively by integrating automated Voyage AI embeddings and a $rerank aggregation stage.",
+          "takeaways": [
+            "Multi-service retrieval pipelines often degrade silently because state drift across service boundaries does not throw explicit runtime errors.",
+            "Common causes of silent retrieval failure include desynchronized indexes, mismatching embedding models between queries and documents, and brittle custom score fusion logic.",
+            "For AI agents operating in iterative loops, degraded retrieval results directly increase retry frequency, token usage, and operational costs.",
+            "Single-query retrieval delegates indexing, embedding consistency, vector/keyword search, fusion, and reranking to the database in a single operation.",
+            "MongoDB natively supports this workflow using automated Voyage AI embeddings and the $rerank stage alongside $vectorSearch, $search, and $rankFusion.",
+            "On official benchmarks, Voyage AI's rerank-3 improved NDCG@10 by 20.56% on top of BM25 and 5.08% on top of voyage-4-large."
+          ]
         },
         {
           "title": "How constrained decoding works",
           "category": "LLM INFERENCE",
-          "summary": "",
-          "takeaways": []
+          "summary": "Constrained decoding enforces output formats by filtering an LLM's predicted token distribution against a predefined schema or grammar at each generation step. It functions primarily by applying a token mask to logits, setting forbidden tokens to negative infinity so they receive zero probability following softmax. Serving frameworks like vLLM and tools like XGrammar optimize this process by caching compiled grammars and overlapping CPU mask generation with GPU model inference. However, constrained decoding only guarantees structural validity, meaning applications must still validate factual accuracy and handle incomplete responses.",
+          "takeaways": [
+            "Constrained decoding filters candidate tokens at each generation step by masking forbidden logits to negative infinity prior to softmax.",
+            "Because valid tokens change dynamically as text is generated, constraint engines track the current position using a structural grammar.",
+            "Serving frameworks such as vLLM enforce schemas during decoding, unlike post-hoc validators which cannot alter already-generated tokens.",
+            "Libraries like XGrammar improve efficiency by compiling grammars with model tokenizer data and caching them across requests.",
+            "Mask generation on the CPU can execute concurrently with the GPU's forward pass to reduce latency overhead.",
+            "Constrained decoding guarantees adherence to schemas but does not verify the factual correctness of the generated values."
+          ]
         }
       ],
-      "summary": "Your agent’s retrieval process runs vector search, keyword search, and a reranker. Each piece is easy to get working on its own. But a few months in, result quality starts slipping, and nothing is throwing errors. What’s going wrong? (answer below) The problem isn’t inside any one component. It’s the consistency you have to maintain between them. Every service boundary is one more place where stat",
-      "summarised": false,
+      "summary": "Multi-service retrieval architectures combining vector search, keyword search, and reranking often suffer from silent quality degradation over time due to drift across service boundaries. Common failure modes include index desynchronization, mismatch between query and document embedding models, and fragile custom fusion logic. Consolidating the pipeline into single-query retrieval within a single database resolves these consistency issues by automating synchronization, embedding, search, fusion, and reranking. MongoDB implements this pattern natively by integrating automated Voyage AI embeddings and a $rerank aggregation stage. Constrained decoding enforces output formats by filtering an LLM's predicted token distribution against a predefined schema or grammar at each generation step. It functions primarily by applying a token mask to logits, setting forbidden tokens to negative infinity so they receive zero probability following softmax. Serving frameworks like vLLM and tools like XGrammar optimize this process by caching compiled grammars and overlapping CPU mask generation with GPU model inference. However, constrained decoding only guarantees structural validity, meaning applications must still validate factual accuracy and handle incomplete responses.",
+      "summarised": true,
       "headings": [
         "A tricky AI engineering interview question:",
         "How constrained decoding works"
       ],
       "zh": {
-        "summary": "你的 agent 檢索流程執行了 vector search、keyword search 和一個 reranker。每個部分單獨運作都很容易上手。但幾個月後，結果品質開始下滑，而且沒有拋出任何錯誤。究竟出了什麼問題？（答案在下方）問題並不在任何單一組件內部，而是在於你必須在它們之間維持的一致性。每個 service boundary 都是另一個讓 stat",
+        "summary": "結合 vector search、keyword search 與 reranking 的 multi-service retrieval 架構，往往會因為跨 service boundary 的 drift，隨著時間推移而面臨無聲的品質劣化（silent quality degradation）。常見的 failure modes 包含 index desynchronization、query 與 document embedding models 不一致，以及脆弱的 custom fusion logic。將 pipeline 整合至單一 database 內的 single-query retrieval，能藉由自動化 synchronization、embedding、search、fusion 與 reranking 來解決這些 consistency 問題。MongoDB 透過整合自動化 Voyage AI embeddings 與 $rerank aggregation stage 原生實現了這種 pattern。Constrained decoding 則是在每個 generation step 根據預先定義的 schema 或 grammar 過濾 LLM 預測的 token distribution，藉此強制規範輸出格式。其運作方式主要是在 logits 上套用 token mask，將 forbidden tokens 設為負無窮大，使其在 softmax 後獲得零機率。像 vLLM 這類 serving frameworks 以及 XGrammar 這類工具，透過快取 compiled grammars，並將 CPU mask generation 與 GPU model inference 重疊執行（overlap）來最佳化此過程。然而，constrained decoding 僅能保證 structural validity，意味著應用程式仍必須驗證 factual accuracy 並處理不完整的 responses。",
         "headings": [
           "一道棘手的 AI engineering 面試題：",
           "Constrained decoding 的運作原理"
@@ -314,13 +328,27 @@
         "sections": [
           {
             "title": "一道棘手的 AI engineering 面試題：",
-            "summary": "",
-            "takeaways": []
+            "summary": "結合 vector search、keyword search 與 reranking 的 multi-service retrieval 架構，往往會因為跨 service boundary 的 drift，隨著時間推移而面臨無聲的品質劣化。常見的 failure modes 包含 index desynchronization、query 與 document embedding models 不一致，以及脆弱的 custom fusion logic。將 pipeline 整合至單一 database 內的 single-query retrieval，能藉由自動化 synchronization、embedding、search、fusion 與 reranking 來解決這些 consistency 問題。MongoDB 透過整合自動化 Voyage AI embeddings 與 $rerank aggregation stage 原生實現了這種 pattern。",
+            "takeaways": [
+              "Multi-service retrieval pipelines 往往會在無聲無息中退化，因為跨 service boundary 的 state drift 並不會拋出明確的 runtime errors。",
+              "造成 silent retrieval failure 的常見原因包括未同步的 indexes、queries 與 documents 之間的 embedding models 不匹配，以及脆弱的 custom score fusion logic。",
+              "對於在 iterative loops 中運作的 AI agents 而言，劣化的 retrieval 結果會直接增加 retry 頻率、token 使用量與營運成本。",
+              "Single-query retrieval 將 indexing、embedding consistency、vector/keyword search、fusion 與 reranking 委派給 database，在單次操作中完成。",
+              "MongoDB 原生支援此 workflow，透過自動化的 Voyage AI embeddings，並將 $rerank stage 與 $vectorSearch、$search 以及 $rankFusion 搭配使用。",
+              "在官方 benchmark 上，Voyage AI 的 rerank-3 相較於 BM25 將 NDCG@10 提升了 20.56%，相較於 voyage-4-large 則提升了 5.08%。"
+            ]
           },
           {
             "title": "Constrained decoding 的運作原理",
-            "summary": "",
-            "takeaways": []
+            "summary": "Constrained decoding 在每個 generation step 根據預先定義的 schema 或 grammar 過濾 LLM 預測的 token distribution，藉此強制規範輸出格式。其運作方式主要是在 logits 上套用 token mask，將 forbidden tokens 設為負無窮大，使其在 softmax 後獲得零機率。像 vLLM 這類 serving frameworks 以及 XGrammar 這類工具，透過快取 compiled grammars，並將 CPU mask generation 與 GPU model inference 重疊執行（overlap）來最佳化此過程。然而，constrained decoding 僅能保證 structural validity，意味著應用程式仍必須驗證 factual accuracy 並處理不完整的 responses。",
+            "takeaways": [
+              "Constrained decoding 在每個 generation step 藉由在 softmax 之前將 forbidden logits 遮罩（mask）為負無窮大，來過濾 candidate tokens。",
+              "由於 valid tokens 會隨著文字生成而動態改變，constraint engines 會使用 structural grammar 來追蹤目前的位置。",
+              "諸如 vLLM 等 serving frameworks 會在 decoding 過程中強制執行 schema，而不像 post-hoc validators 無法修改已經生成的 tokens。",
+              "像 XGrammar 這類的 libraries 透過將 grammars 與 model tokenizer 資料一起編譯，並跨 requests 進行快取來提高效率。",
+              "CPU 上的 mask generation 可以與 GPU 的 forward pass 平行執行，以降低 latency overhead。",
+              "Constrained decoding 能保證符合 schemas，但無法驗證生成數值的 factual correctness。"
+            ]
           }
         ]
       }
@@ -450,12 +478,12 @@
         "headings": [
           "Airflow 3.4 新功能展示（12 月 9 日）",
           "模組 10：Kubernetes",
-          "Production AI Agents for Generative Media：模組 2",
+          "Production AI Agents for Generative Media: Module 2",
           "Data Engineering Zoomcamp 於 1 月 18 日開課",
           "您的企業準備好迎接 AI agents 了嗎？",
           "Modern Data Engineering：免費直播課程",
           "近期活動",
-          "AI 將我的 App 從 AWS 遷移到 VPS，現在費用省了 63%"
+          "AI 幫我將 Apps 從 AWS 遷移到 VPS，現在費用省了 63%"
         ],
         "sections": [
           {
