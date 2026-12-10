@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T10:04:44Z",
+  "updatedAt": "2026-12-10T13:30:38Z",
   "sources": [
     {
       "key": "gmail:bytebytego",
@@ -386,12 +386,12 @@
         "headings": [
           "為什麼 Coding Agents 會消耗這麼多 Tokens",
           "根據需求劃分工作",
-          "什麼是 Portal 以及它是如何運作的",
+          "什麼是 Portal 以及其運作原理",
           "Reader 如何為 Claude 過濾資訊",
-          "Code Writer 如何運作",
+          "Code Writer 的運作原理",
           "Hooks、Scripts 與 Skills",
-          "Portal 所帶來的節省",
-          "何時停止委派"
+          "Portal 所帶來的節省效果",
+          "何時該停止委派"
         ],
         "sections": [
           {
@@ -497,31 +497,50 @@
         {
           "title": "Run LLM, speech, vision, image/video generation, and more on any device (100% local):",
           "category": "LOCAL AI",
-          "summary": "",
-          "takeaways": []
+          "summary": "Developers have open-sourced QVAC, an SDK that brings text, speech, and vision engines under a unified JavaScript API across desktop and mobile devices. QVAC manages model loading, download resumption, and engine routing via pluggable native libraries, enabling completely offline transcription, summarization, and inference. It also integrates Fabric, a fork of llama.cpp that divides GPU operations to fit within mobile memory limits. Using Fabric, developers successfully trained LoRA adapters on mobile devices including the iPhone 16, Galaxy S25, and Pixel 9 for a 3B-parameter BitNet model.",
+          "takeaways": [
+            "QVAC is an open-source SDK that provides a single JavaScript API for running text, speech, and vision models locally on mobile and desktop devices.",
+            "QVAC supports loading weights from its own model registry, supported Hugging Face URLs, or local files on disk, with download resumption support.",
+            "The SDK uses a modular plugin architecture so applications only bundle the native libraries required for their selected models.",
+            "Fabric, QVAC's fork of llama.cpp, splits large GPU operations to allow on-device fine-tuning within mobile memory constraints.",
+            "LoRA adapters were trained directly on devices including an iPhone 16, Galaxy S25, and Pixel 9 for a roughly 3B-parameter BitNet model."
+          ]
         },
         {
           "title": "How HNSW works, clearly explained",
           "category": "LLMs",
-          "summary": "",
-          "takeaways": []
+          "summary": "Hierarchical Navigable Small World (HNSW) organizes vector embeddings into a multi-layered graph to accelerate nearest neighbor search without requiring an exhaustive full scan. The search starts at the sparser top layers to traverse large regions quickly and refines candidates at layer 0, trading off some recall for lower latency. Key configuration parameters such as M, ef_construction, and ef_search determine graph memory, build times, and retrieval accuracy, which must be calibrated against an exact-search baseline. Operating HNSW in production additionally requires accounting for memory overheads, quantization, post-filtering behaviors, updates, and sharding dynamics.",
+          "takeaways": [
+            "HNSW searches top-down across layered graphs, where higher layers permit long-distance jumps and bottom layers refine candidates.",
+            "ef_search controls candidate exploration breadth at query time, balancing latency against recall, while M and ef_construction control graph connectivity and build overhead.",
+            "Raw float32 vectors require significant memory (e.g., ~3.1 GB for 1M 768-dimensional vectors), making quantization, reranking, or disk-resident alternatives like DiskANN and IVF-PQ necessary for scale.",
+            "Filtering complicates graph traversal; systems like Weaviate traverse ineligible nodes during search, while Qdrant constructs dedicated filter-aware connections on indexed metadata.",
+            "Updates and soft deletions (such as mark_deleted in hnswlib) can degrade traversal paths over time, requiring planned index rebuilds and evaluations under realistic query and update loads."
+          ]
         },
         {
           "title": "Anatomy of an AI Software Factory!",
           "category": "CODING AGENTS",
-          "summary": "",
-          "takeaways": []
+          "summary": "An AI software factory automates software engineering by orchestrating specialized agents through a repeatable pipeline. In this architecture, subagents act as spec writers, builders, evaluators, and approvers, using isolated git worktrees to avoid interference across parallel tasks. Evaluators operate in fresh sessions without builder history and lack code-editing tools to guarantee unbiased verification. Finally, a merge queue tests combined branches sequentially before merging to main, and sensitive modifications are escalated for human review.",
+          "takeaways": [
+            "An AI software factory operates a layer above individual coding agents by managing ticket routing, validation gates, and human oversight.",
+            "A ticket moves sequentially through distinct roles: spec writer, builder, evaluator, and approver.",
+            "Evaluator agents run in isolated sessions without builder conversation history or product-code editing tools to prevent silent fixes during inspection.",
+            "Git worktrees provide file-level workspace isolation for parallel builders working on separate branches.",
+            "A merge queue tests combined code one branch at a time to ensure changes that pass independently still function together.",
+            "The software factory system is released as an open-source Claude Code plugin configured via plain files."
+          ]
         }
       ],
-      "summary": "Running text, speech, and vision models locally usually means wiring up several different engines. Devs just open-sourced QVAC , an open-source SDK that puts those engines behind one JavaScript API. And it runs on mobile and desktop. Say you’re building a voice notes app. You can use loadModel() for both Whisper and Qwen. In practice, you call transcribe() on the recording and then pass the transc",
-      "summarised": false,
+      "summary": "Developers have open-sourced QVAC, an SDK that brings text, speech, and vision engines under a unified JavaScript API across desktop and mobile devices. QVAC manages model loading, download resumption, and engine routing via pluggable native libraries, enabling completely offline transcription, summarization, and inference. It also integrates Fabric, a fork of llama.cpp that divides GPU operations to fit within mobile memory limits. Using Fabric, developers successfully trained LoRA adapters on mobile devices including the iPhone 16, Galaxy S25, and Pixel 9 for a 3B-parameter BitNet model. Hierarchical Navigable Small World (HNSW) organizes vector embeddings into a multi-layered graph to accelerate nearest neighbor search without requiring an exhaustive full scan. The search starts at the sparser top layers to traverse large regions quickly and refines candidates at layer 0, trading off some recall for lower latency. Key configuration parameters such as M, ef_construction, and ef_search determine graph memory, build times, and retrieval accuracy, which must be calibrated against an exact-search baseline. Operating HNSW in production additionally requires accounting for memory overheads, quantization, post-filtering behaviors, updates, and sharding dynamics. An AI software factory automates software engineering by orchestrating specialized agents through a repeatable pipeline. In this architecture, subagents act as spec writers, builders, evaluators, and approvers, using isolated git worktrees to avoid interference across parallel tasks. Evaluators operate in fresh sessions without builder history and lack code-editing tools to guarantee unbiased verification. Finally, a merge queue tests combined branches sequentially before merging to main, and sensitive modifications are escalated for human review.",
+      "summarised": true,
       "headings": [
         "Run LLM, speech, vision, image/video generation, and more on any device (100% local):",
         "How HNSW works, clearly explained",
         "Anatomy of an AI Software Factory!"
       ],
       "zh": {
-        "summary": "在本地端執行 text、speech 與 vision models 通常意味著必須串接多個不同的 engines。開發者最近開源了 QVAC ，這是一個開源 SDK，將這些 engines 整合在單一 JavaScript API 背後。而且它可在 mobile 與 desktop 上運行。假設你正在打造一款語音筆記 app，你可以針對 Whisper 和 Qwen 同時使用 loadModel()。在實作上，你對錄音呼叫 transcribe()，接著將 transc",
+        "summary": "開發者開源了 QVAC，這是一個將 text、speech 與 vision 引擎整合在統一 JavaScript API 下的 SDK，支援桌面與行動裝置。QVAC 透過可插拔的 native libraries 管理 model loading、download resumption 與 engine routing，實現完全離線的 transcription、summarization 與 inference。它還整合了 Fabric（llama.cpp 的 fork），能將 GPU 操作拆分以符合行動裝置的記憶體限制。利用 Fabric，開發者成功在 iPhone 16、Galaxy S25 和 Pixel 9 等行動裝置上，為 3B-parameter 的 BitNet 模型訓練了 LoRA adapters。Hierarchical Navigable Small World (HNSW) 將 vector embeddings 組織成多層圖（multi-layered graph），以加速 nearest neighbor search，而無需進行耗時的完整窮舉掃描。搜尋從較稀疏的頂層開始，以快速遍歷大範圍區域，並在 layer 0 細化候選節點，以些微犧牲 recall 來換取更低的 latency。關鍵配置參數如 M、ef_construction 和 ef_search 決定了圖的 memory、build times 與 retrieval accuracy，這些都需要對照 exact-search baseline 進行校準。在 production 環境中運行 HNSW 還需要考慮 memory overheads、quantization、post-filtering 行為、updates 以及 sharding dynamics。AI software factory 透過可重複的 pipeline 編排專門的 agents 來自動化軟體工程。在此架構中，subagents 擔任 spec writers、builders、evaluators 和 approvers，並使用隔離的 git worktrees 以避免平行任務間的干擾。Evaluators 在沒有 builder 歷史紀錄的全新 session 中運作，且缺少 code-editing 工具以確保客觀公正的驗證。最後，merge queue 會依序測試合併後的分支，然後才 merge 到 main，而敏感的修改則會呈報給人工審查。",
         "headings": [
           "在任何裝置上執行 LLM、speech、vision、image/video generation 等（100% 本地端）：",
           "清楚解析 HNSW 的運作原理",
@@ -530,18 +549,37 @@
         "sections": [
           {
             "title": "在任何裝置上執行 LLM、speech、vision、image/video generation 等（100% 本地端）：",
-            "summary": "",
-            "takeaways": []
+            "summary": "開發者開源了 QVAC，這是一個將 text、speech 與 vision 引擎整合在統一 JavaScript API 下的 SDK，支援桌面與行動裝置。QVAC 透過可插拔的 native libraries 管理 model loading、download resumption 與 engine routing，實現完全離線的 transcription、summarization 與 inference。它還整合了 Fabric（llama.cpp 的 fork），能將 GPU 操作拆分以符合行動裝置的記憶體限制。利用 Fabric，開發者成功在 iPhone 16、Galaxy S25 和 Pixel 9 等行動裝置上，為 3B-parameter 的 BitNet 模型訓練了 LoRA adapters。",
+            "takeaways": [
+              "QVAC 是一套開源 SDK，提供單一 JavaScript API，用於在行動裝置與桌面端本機端運行 text、speech 及 vision 模型。",
+              "QVAC 支援從自有的 model registry、支援的 Hugging Face URL 或本機磁碟檔案載入 weights，並支援 download resumption。",
+              "該 SDK 採用模組化 plugin 架構，因此應用程式只需打包所選模型所需的 native libraries。",
+              "Fabric 是 QVAC 針對 llama.cpp 的 fork，它會拆分大型 GPU 操作，以便在行動裝置的記憶體限制下實現 on-device fine-tuning。",
+              "LoRA adapters 直接在 iPhone 16、Galaxy S25 與 Pixel 9 等裝置上完成訓練，適用於約 3B-parameter 的 BitNet 模型。"
+            ]
           },
           {
             "title": "清楚解析 HNSW 的運作原理",
-            "summary": "",
-            "takeaways": []
+            "summary": "Hierarchical Navigable Small World (HNSW) 將 vector embeddings 組織成多層圖，以加速 nearest neighbor search，而無需進行耗時的完整窮舉掃描。搜尋從較稀疏的頂層開始，以快速遍歷大範圍區域，並在 layer 0 細化候選節點，以些微犧牲 recall 來換取更低的 latency。關鍵配置參數如 M、ef_construction 和 ef_search 決定了圖的 memory、build times 與 retrieval accuracy，這些都需要對照 exact-search baseline 進行校準。在 production 環境中運行 HNSW 還需要考慮 memory overheads、quantization、post-filtering 行為、updates 以及 sharding dynamics。",
+            "takeaways": [
+              "HNSW 在分層圖中由上而下進行搜尋，較高層允許長距離跳躍，而底層則用於細化候選節點。",
+              "ef_search 在 query 時控制候選節點的探索廣度，以平衡 latency 與 recall；而 M 與 ef_construction 則控制圖的連通性與 build overhead。",
+              "原始 float32 向量需要龐大的記憶體（例如 1M 個 768 維向量約需 3.1 GB），因此在大規模擴展時，quantization、reranking 或如 DiskANN 與 IVF-PQ 等常駐磁碟（disk-resident）的替代方案變得不可或缺。",
+              "進行過濾（Filtering）會增加圖遍歷的複雜度；像 Weaviate 這類系統在搜尋時會遍歷不符資格的節點，而 Qdrant 則會在建立索引的 metadata 上建構專門的 filter-aware 連線。",
+              "更新與軟刪除（如 hnswlib 中的 mark_deleted）隨著時間推移可能會導致遍歷路徑退化，因此需要定期規劃 index rebuilds，並在實際的 query 與 update 負載下進行評估。"
+            ]
           },
           {
             "title": "剖析 AI Software Factory！",
-            "summary": "",
-            "takeaways": []
+            "summary": "AI software factory 透過可重複的 pipeline 編排專門的 agents 來自動化軟體工程。在此架構中，subagents 擔任 spec writers、builders、evaluators 和 approvers，並使用隔離的 git worktrees 以避免平行任務間的干擾。Evaluators 在沒有 builder 歷史紀錄的全新 session 中運作，且缺少 code-editing 工具以確保客觀公正的驗證。最後，merge queue 會依序測試合併後的分支，然後才 merge 到 main，而敏感的修改則會呈報給人工審查。",
+            "takeaways": [
+              "AI software factory 運作在個別 coding agents 之上的層級，負責管理 ticket routing、validation gates 以及人工監督（human oversight）。",
+              "Ticket 會依序通過不同的角色：spec writer、builder、evaluator 和 approver。",
+              "Evaluator agents 在獨立的 session 中運行，沒有 builder 的對話紀錄，也不具備產品程式碼編輯工具，以防止在檢查期間進行悄悄修復（silent fixes）。",
+              "Git worktrees 為在不同分支上工作的平行 builders 提供檔案層級的 workspace 隔離。",
+              "Merge queue 一次測試一個分支的合併程式碼，以確保個別通過測試的變更在整合後仍能正常運作。",
+              "該 software factory 系統以開源 Claude Code plugin 形式釋出，可透過純文字檔進行配置。"
+            ]
           }
         ]
       }
