@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T12:54:09Z",
+  "updatedAt": "2026-12-11T13:30:07Z",
   "sources": [
     {
       "key": "gmail:bytebytego",
@@ -170,8 +170,8 @@
         "summary": "Neuphonic 開源了 NeuDecide，這是一款 on-device 音訊決策模型，能直接將語音輸入轉換為 function call，無需經過中間的 speech-to-text 逐字稿。該模型僅 43 MB、具備 55M 參數，體積比 Voxtral Mini 小 430 倍，據報導準確度高出 5 倍。此模型可透過 JSON 動態接收 tool 定義，讓使用者無需重新訓練即可新增或編輯 action。它能在智慧型手機、MacBook 和 Raspberry Pi 等輕量硬體上高效運行。本節說明了 vLLM inference engine 內部 request 的生命週期，重點介紹其在 API server、engine core 和 GPU worker 之間的架構分離。文中詳細介紹了關鍵的執行階段，包括 prompt formatting、tokenization、chunked prefill 以及使用 KV cache 的疊代 autoregressive decoding。內容也解說了 continuous batching、透過 preemption 進行的記憶體管理，以及使用公開指標進行 benchmark 與監控 throughput 的方法。本節介紹了一個為期 10 週的開源路線圖（roadmap），專為想要掌握 production 環境中 LLM 部署與 inference 的 AI 工程師設計。課程兼顧理論基礎（例如 roofline model 與 paged attention）與實際工程實務（包括 observability、負載測試及 quantization）。學習者將部署 vLLM 和 SGLang 等框架，最終打造出經過公開 benchmark 與調校的 inference 服務。",
         "headings": [
           "on-device AI 的重大勝利！",
-          "一個 request 在 vLLM 內的一生",
-          "在 Production 環境運行 LLM 的 10 週路線圖"
+          "一個 request 在 vLLM 內部的生命週期",
+          "在 Production 環境運行 LLM 的 10 週 Roadmap"
         ],
         "sections": [
           {
