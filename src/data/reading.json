@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T10:04:55Z",
+  "updatedAt": "2026-12-12T13:30:35Z",
   "sources": [
     {
       "key": "gmail:bytebytego",
@@ -170,8 +170,8 @@
           "Ergo 為美國 Open Models 注入強勁動能",
           "後 AI 時代的全球資料安全防護",
           "透過 Data Points 掌握更多 AI 新知！",
-          "Muse Charm 為 Agents 賦予面容",
-          "Agent 的記憶即是其抉擇",
+          "Muse Charm 賦予 Agents 實體面孔",
+          "Agent 的 Memories 即是其 Choices",
           "與 Andrew Ng 一同工作"
         ],
         "sections": [
@@ -273,31 +273,49 @@
         {
           "title": "Skills 2.0 is here! (8x fewer tokens and 2x faster)",
           "category": "AGENTS",
-          "summary": "",
-          "takeaways": []
+          "summary": "Swamp is an open-source tool that converts repetitive coding agent skills into structured, reusable workflows orchestrated by deterministic code rather than LLM coordinators. By calling language models only on steps requiring human-like judgment, Swamp drastically cuts down token consumption and runtime. Benchmarks show Swamp reducing token usage from 4.6M to 506K in a Codex code review task, and from 98K to 4.4K in a Claude Code audit task. Completed workflows can be monitored, versioned, edited modularly, and executed via APIs, schedules, command-line interfaces, or conversational agents.",
+          "takeaways": [
+            "Swamp converts agent skills into reusable workflows with typed inputs/outputs where deterministic code coordinates execution.",
+            "Token usage and latency are reduced primarily by replacing the LLM coordinator agent with code and calling models only when judgment is required.",
+            "In a benchmark code review task, Swamp reduced token usage from 4.6M tokens to 506K tokens and run time from 12.8 minutes to 6.6 minutes compared to a standard Codex skill.",
+            "In a five-service audit test, Swamp used approximately 4.4K tokens compared to 98K tokens consumed by Claude Code.",
+            "Swamp integrates with existing coding agents including Claude Code, Codex, Cursor, and OpenCode, and can be triggered via CLI, schedule, API, or agent."
+          ]
         },
         {
           "title": "4 stages of training LLMs from scratch",
           "category": "LLMOps",
-          "summary": "",
-          "takeaways": []
+          "summary": "Building large language models from scratch typically involves four distinct training stages: pre-training, instruction fine-tuning, preference fine-tuning, and reasoning fine-tuning. Pre-training uses massive text corpora for next-token prediction to acquire grammar and factual knowledge, while instruction fine-tuning uses paired examples to teach prompt following and conversation. Preference fine-tuning uses Reinforcement Learning with Human Feedback (RLHF) and algorithms like PPO to align models where subjective human taste matters. Finally, reasoning fine-tuning applies Reinforcement Learning with Verifiable Rewards using deterministic correctness checks for complex domains such as mathematics and logic.",
+          "takeaways": [
+            "The four foundational stages of modern LLM training are pre-training, instruction fine-tuning, preference fine-tuning, and reasoning fine-tuning.",
+            "Pre-training transforms random weights into a knowledgeable model using next-token prediction over massive corpora.",
+            "Instruction fine-tuning utilizes prompt-response pairs to enable conversational formatting, question answering, and code generation.",
+            "Preference fine-tuning (RLHF) leverages human preference comparisons and algorithms like PPO to align subjective outputs.",
+            "Reasoning fine-tuning uses Reinforcement Learning with Verifiable Rewards based on objective correctness, exemplified by DeepSeek's GRPO."
+          ]
         },
         {
           "title": "System prompts are getting outdated!",
           "category": "AGENTS",
-          "summary": "",
-          "takeaways": []
+          "summary": "Relying solely on system prompts to enforce business rules in customer-facing AI agents is fragile, as user inputs share context with prompts and can bypass instructions. Parlant is an open-source engine that shifts rule enforcement out of the prompt and into a dedicated policy engine. On every turn, the engine injects only the applicable policies and reviews the draft reply against them before dispatching it to the user. Comparative testing shows that while prompt-only agents can leak sensitive customer data and make unapproved commitments, Parlant consistently blocks non-compliant responses.",
+          "takeaways": [
+            "User messages sharing the same context window as system prompts can override business rules and lead to unvetted responses.",
+            "Parlant 4 is an open-source tool that moves business rules from prompts into an engine that enforces them as policies.",
+            "The Parlant engine filters policies to only those relevant per turn and inspects draft replies prior to delivery.",
+            "Coding agents such as Claude Code or Codex can translate markdown rule documents into Parlant policies, set up the environment, and execute tests.",
+            "In comparative testing, a prompt-only setup leaked customer names and unauthorized delivery guarantees, whereas the Parlant setup blocked all violations."
+          ]
         }
       ],
-      "summary": "We package recurring tasks as skills, but the agent still reads the same instructions and decides what to do on every run. Devs just open-sourced Swamp , which lets your coding agent turn a skill into a workflow it builds once and runs again and again. You describe the task once, and the agent breaks it into reusable steps. Each step has typed inputs and outputs, and code decides what runs next. T",
-      "summarised": false,
+      "summary": "Swamp is an open-source tool that converts repetitive coding agent skills into structured, reusable workflows orchestrated by deterministic code rather than LLM coordinators. By calling language models only on steps requiring human-like judgment, Swamp drastically cuts down token consumption and runtime. Benchmarks show Swamp reducing token usage from 4.6M to 506K in a Codex code review task, and from 98K to 4.4K in a Claude Code audit task. Completed workflows can be monitored, versioned, edited modularly, and executed via APIs, schedules, command-line interfaces, or conversational agents. Building large language models from scratch typically involves four distinct training stages: pre-training, instruction fine-tuning, preference fine-tuning, and reasoning fine-tuning. Pre-training uses massive text corpora for next-token prediction to acquire grammar and factual knowledge, while instruction fine-tuning uses paired examples to teach prompt following and conversation. Preference fine-tuning uses Reinforcement Learning with Human Feedback (RLHF) and algorithms like PPO to align models where subjective human taste matters. Finally, reasoning fine-tuning applies Reinforcement Learning with Verifiable Rewards using deterministic correctness checks for complex domains such as mathematics and logic. Relying solely on system prompts to enforce business rules in customer-facing AI agents is fragile, as user inputs share context with prompts and can bypass instructions. Parlant is an open-source engine that shifts rule enforcement out of the prompt and into a dedicated policy engine. On every turn, the engine injects only the applicable policies and reviews the draft reply against them before dispatching it to the user. Comparative testing shows that while prompt-only agents can leak sensitive customer data and make unapproved commitments, Parlant consistently blocks non-compliant responses.",
+      "summarised": true,
       "headings": [
         "Skills 2.0 is here! (8x fewer tokens and 2x faster)",
         "4 stages of training LLMs from scratch",
         "System prompts are getting outdated!"
       ],
       "zh": {
-        "summary": "我們將重複性任務打包為 skills，但 agent 每次執行時仍會讀取相同的指令並重新決定該做什麼。開發者們剛剛開源了 Swamp，它能讓你的 coding agent 將 skill 轉換為建置一次即可重複運行的 workflow。你只需描述一次任務，agent 就會將其拆解為可重複使用的步驟。每個步驟都具有型別定義的 inputs 和 outputs，並由程式碼決定下一步要執行什麼。T",
+        "summary": "Swamp 是一套開源工具，能將重複性的 coding agent skills 轉換為結構化、可重複使用的 workflows，並由 deterministic code 而非 LLM coordinators 進行編排。透過僅在需要類似人類判斷的步驟呼叫 language models，Swamp 大幅降低了 token 消耗量與 runtime。基準測試顯示，Swamp 在 Codex 的 code review 任務中將 token 使用量從 4.6M 降至 506K，並在 Claude Code 的 audit 任務中從 98K 降至 4.4K。建置完成的 workflows 可以被監控、進行版本控制、模組化編輯，並透過 API、排程、command-line interfaces 或 conversational agents 執行。從頭構建 large language models 通常涉及四個不同的訓練階段：pre-training、instruction fine-tuning、preference fine-tuning 和 reasoning fine-tuning。Pre-training 使用龐大的 text corpora 進行 next-token prediction 以獲取語法和事實知識，而 instruction fine-tuning 則使用成對的範例來訓練 prompt following 與對話能力。Preference fine-tuning 使用 Reinforcement Learning with Human Feedback (RLHF) 以及像 PPO 這類的演算法，在涉及人類主觀偏好的面向對齊模型。最後，reasoning fine-tuning 針對數學和邏輯等複雜領域，使用具備確定性正確性檢查的 Reinforcement Learning with Verifiable Rewards。僅依賴 system prompts 在面向客戶的 AI agents 中強制執行業務規則是相當脆弱的，因為使用者輸入與 prompts 共享 context，可能會繞過指令。Parlant 是一套開源引擎，它將規則強制執行從 prompt 移至專門的 policy engine。在每一次 turn 中，該引擎僅注入適用的 policies，並在將 draft reply 發送給使用者之前對照這些 policies 進行審查。對比測試顯示，雖然僅使用 prompt 的 agents 可能會洩漏敏感客戶資料並做出未經批准的承諾，但 Parlant 能持續阻擋不合規的 responses。",
         "headings": [
           "Skills 2.0 正式登場！（tokens 減少 8 倍，速度提升 2 倍）",
           "從頭開始訓練 LLMs 的 4 個階段",
@@ -306,18 +324,36 @@
         "sections": [
           {
             "title": "Skills 2.0 正式登場！（tokens 減少 8 倍，速度提升 2 倍）",
-            "summary": "",
-            "takeaways": []
+            "summary": "Swamp 是一套開源工具，能將重複性的 coding agent skills 轉換為結構化、可重複使用的 workflows，並由 deterministic code 而非 LLM coordinators 進行編排。透過僅在需要類似人類判斷的步驟呼叫 language models，Swamp 大幅降低了 token 消耗量與 runtime。基準測試顯示，Swamp 在 Codex 的 code review 任務中將 token 使用量從 4.6M 降至 506K，並在 Claude Code 的 audit 任務中從 98K 降至 4.4K。建置完成的 workflows 可以被監控、進行版本控制、模組化編輯，並透過 API、排程、command-line interfaces 或 conversational agents 執行。",
+            "takeaways": [
+              "Swamp 將 agent skills 轉換為具有 typed inputs/outputs 的可重複使用 workflows，並由 deterministic code 協調執行。",
+              "Token 使用量與 latency 主要是透過以程式碼取代 LLM coordinator agent，並僅在需要判斷時才呼叫模型來降低。",
+              "在一項基準 code review 任務中，與標準的 Codex skill 相比，Swamp 將 token 使用量從 4.6M tokens 降低到 506K tokens，並將 runtime 從 12.8 分鐘縮短至 6.6 分鐘。",
+              "在一項涵蓋五個服務的 audit 測試中，相較於 Claude Code 消耗的 98K tokens，Swamp 僅使用了大約 4.4K tokens。",
+              "Swamp 可與現有的 coding agents 整合，包括 Claude Code、Codex、Cursor 與 OpenCode，並可透過 CLI、排程、API 或 agent 觸發。"
+            ]
           },
           {
             "title": "從頭開始訓練 LLMs 的 4 個階段",
-            "summary": "",
-            "takeaways": []
+            "summary": "從頭構建 large language models 通常涉及四個不同的訓練階段：pre-training、instruction fine-tuning、preference fine-tuning 和 reasoning fine-tuning。Pre-training 使用龐大的 text corpora 進行 next-token prediction 以獲取語法和事實知識，而 instruction fine-tuning 則使用成對的範例來訓練 prompt following 與對話能力。Preference fine-tuning 使用 Reinforcement Learning with Human Feedback (RLHF) 以及像 PPO 這類的演算法，在涉及人類主觀偏好的面向對齊模型。最後，reasoning fine-tuning 針對數學和邏輯等複雜領域，使用具備確定性正確性檢查的 Reinforcement Learning with Verifiable Rewards。",
+            "takeaways": [
+              "現代 LLM 訓練的四個基礎階段為 pre-training、instruction fine-tuning、preference fine-tuning 與 reasoning fine-tuning。",
+              "Pre-training 透過在龐大的 corpora 上進行 next-token prediction，將隨機權重轉換為具備知識的模型。",
+              "Instruction fine-tuning 利用 prompt-response pairs 來實現對話格式化、問答與 code generation。",
+              "Preference fine-tuning (RLHF) 利用人類偏好比較與像 PPO 這類的演算法來對齊主觀 outputs。",
+              "Reasoning fine-tuning 使用基於客觀正確性的 Reinforcement Learning with Verifiable Rewards，例如 DeepSeek 的 GRPO。"
+            ]
           },
           {
             "title": "System prompt 正在過時！",
-            "summary": "",
-            "takeaways": []
+            "summary": "僅依賴 system prompts 在面向客戶的 AI agents 中強制執行業務規則是相當脆弱的，因為使用者輸入與 prompts 共享 context，可能會繞過指令。Parlant 是一套開源引擎，它將規則強制執行從 prompt 移至專門的 policy engine。在每一次 turn 中，該引擎僅注入適用的 policies，並在將 draft reply 發送給使用者之前對照這些 policies 進行審查。對比測試顯示，雖然僅使用 prompt 的 agents 可能會洩漏敏感客戶資料並做出未經批准的承諾，但 Parlant 能持續阻擋不合規的 responses。",
+            "takeaways": [
+              "User messages 與 system prompts 共享相同的 context window，可能會覆蓋業務規則並導致未經審查的 responses。",
+              "Parlant 4 是一套開源工具，它將業務規則從 prompts 移至將其作為 policies 強制執行的引擎中。",
+              "Parlant 引擎會將 policies 過濾為每個 turn 僅相關的內容，並在傳送前檢查 draft replies。",
+              "像是 Claude Code 或 Codex 等 coding agents 可以將 markdown 規則文件轉換為 Parlant policies、建置環境並執行測試。",
+              "在對比測試中，僅使用 prompt 的配置洩漏了客戶姓名與未經授權的交付保證，而 Parlant 配置則阻擋了所有違規行為。"
+            ]
           }
         ]
       }
