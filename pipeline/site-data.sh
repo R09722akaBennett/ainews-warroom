@@ -14,6 +14,7 @@ export PATH="$HOME/.local/bin:$PATH"
 if [ -f "$HOME/infra/.env" ]; then
   set -a
   . "$HOME/infra/.env"
+  . "$HOME/.config/gemini/warroom.env"
   set +a
 fi
 PUSH=0

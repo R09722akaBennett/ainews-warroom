@@ -6,6 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 set -a
 . "$HOME/infra/.env"
+. "$HOME/.config/gemini/warroom.env"
 set +a
 export PATH="$HOME/.local/bin:$PATH"
 ARGS=()
